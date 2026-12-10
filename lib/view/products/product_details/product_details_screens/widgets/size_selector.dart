@@ -6,9 +6,8 @@ import 'package:geeta/view/products/product_details/product_details_controllers/
 import 'package:geeta/widgets/custom_text.dart';
 import 'package:get/get.dart';
 class SizeSelector extends StatelessWidget {
-  const SizeSelector({super.key,required this.controller});
+  const SizeSelector({super.key});
 
-  final ProductDetailsController controller;
 
   @override
   Widget build(BuildContext context) {

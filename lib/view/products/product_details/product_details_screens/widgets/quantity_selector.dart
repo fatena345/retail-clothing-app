@@ -6,9 +6,9 @@ import 'package:geeta/view/products/product_details/product_details_controllers/
 import 'package:geeta/widgets/custom_text.dart';
 import 'package:get/get.dart';
 class QuantitySelector extends StatelessWidget {
-  const QuantitySelector({super.key ,required this.controller});
+  const QuantitySelector({super.key});
 
-  final ProductDetailsController controller;
+
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,7 @@ class QuantitySelector extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: c.decrease,
-              child: const Icon(Icons.remove, size: 18),
+              child: Icon(Icons.remove, size: AppRadius.r18),
             ),
             SizedBox(width: AppWidth.w15),
             CustomText(
@@ -37,7 +37,7 @@ class QuantitySelector extends StatelessWidget {
             SizedBox(width: AppWidth.w15),
             GestureDetector(
               onTap: c.increase,
-              child: const Icon(Icons.add, size: 18),
+              child: Icon(Icons.add, size: AppRadius.r18),
             ),
           ],
         ),

@@ -1,5 +1,6 @@
 import 'package:geeta/bindings/cart_binding.dart';
 import 'package:geeta/bindings/favorite_binding.dart';
+import 'package:geeta/bindings/payment_binding.dart';
 import 'package:geeta/bindings/splash_binding.dart';
 import 'package:geeta/bindings/product_details_binding.dart';
 import 'package:geeta/view/profile/profile_controllers/profile_binding.dart';
@@ -76,6 +77,7 @@ class AppPages {
     GetPage(
       name: AppRoutes.payment,
       page: () => const PaymentScreen(),
+      binding: PaymentBinding(),
     ),
     GetPage(
       name: AppRoutes.success,

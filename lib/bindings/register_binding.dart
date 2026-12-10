@@ -5,7 +5,7 @@ import 'package:geeta/view/auth/register/register_controllers/register_controlle
 
 
 class RegisterBinding extends Bindings{
-  @override
+  
   @override
   void dependencies() {
     Get.lazyPut(() => RegisterController());

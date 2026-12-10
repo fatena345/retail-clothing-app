@@ -6,6 +6,8 @@ import '../../../../../core/constants/app_values.dart';
 import '../../../../../widgets/custom_text.dart';
 
 class RatingRow extends StatelessWidget{
+
+  const RatingRow({super.key});
   @override
   Widget build(BuildContext context) {
     return Row(

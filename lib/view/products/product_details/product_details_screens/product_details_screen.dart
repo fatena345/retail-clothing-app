@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:geeta/view/products/product_details/product_details_screens/widgets/quantity_selector.dart';
 import 'package:geeta/view/products/product_details/product_details_screens/widgets/size_selector.dart';
 import 'package:geeta/view/products/product_details/product_details_screens/widgets/top_bar.dart';
+import 'package:geeta/view/products/products_controllers/price_controller.dart';
 import 'package:get/get.dart';
 import 'package:geeta/core/constants/app_colors.dart';
 import 'package:geeta/core/constants/app_fonts.dart';
@@ -27,14 +28,14 @@ class ProductDetailsScreen extends GetView<ProductDetailsController> {
       body: SafeArea(
         child: Column(
           children: [
-            TopBar(controller: controller),
+            TopBar(product: product),
             Expanded(
               flex: 3,
               child: Center(
                 child: Image.network(
                   product.imageUrl,
                   fit: BoxFit.contain,
-                  errorBuilder: (_, __, ___) => Image.asset(AppImages.image),
+                  errorBuilder: (_, _,_) => Image.asset(AppImages.image),
                 ),
               ),
             ),
@@ -70,9 +71,17 @@ class ProductDetailsScreen extends GetView<ProductDetailsController> {
                             maxLignes: 3,
                           ),
                         ),
-                        FormattedPrice(
-                          price: product.price,
-                          color: AppColors.blackText,
+                        GetBuilder<PriceController>(
+                          builder: (controller) {
+                            final currentPrice = controller.priceFor(
+                              product.id,
+                              fallback: product.price,
+                            );
+                            return FormattedPrice(
+                              price: currentPrice,
+                              color: AppColors.blackText,
+                            );
+                          }
                         ),
                       ],
                     ),
@@ -81,7 +90,7 @@ class ProductDetailsScreen extends GetView<ProductDetailsController> {
                     SizedBox(height: AppHeight.h15),
                     Row(
                       children: [
-                        QuantitySelector(controller: controller),
+                        QuantitySelector(),
                         const Spacer(),
                         CircleAvatar(
                           backgroundColor: AppColors.lightBlue,
@@ -112,7 +121,7 @@ class ProductDetailsScreen extends GetView<ProductDetailsController> {
                       fontWeight: AppFontWeight.bold,
                     ),
                     SizedBox(height: AppHeight.h8),
-                    SizeSelector(controller: controller),
+                    SizeSelector(),
                     const Spacer(),
                     CustomElevatedButton(
                       width: double.infinity,

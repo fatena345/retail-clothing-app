@@ -1,16 +1,15 @@
 import 'dart:async';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:geeta/core/constants/app_string.dart';
 import 'package:geeta/core/constants/firestore_collections.dart';
 import 'package:get/get.dart';
-
 import 'package:geeta/core/services/firebase/firebase_auth_service.dart';
 import 'package:geeta/core/services/firebase/firestore_service.dart';
 import 'package:geeta/model/product/product_model.dart';
+import '../cart_models/cart_item_model.dart';
 
-import '../../../model/cart/cart_item_model.dart';
 
 class CartController extends GetxController {
   final FirebaseAuthService _auth = Get.find();
@@ -22,8 +21,8 @@ class CartController extends GetxController {
   List<CartItemModel> cartItems = [];
   bool isLoading = false;
 
-  double get totalCost => cartItems.fold(0, (sum, item) => sum + item.total);
-  int get itemsCount => cartItems.fold(0, (sum, item) => sum + item.quantity);
+  double get totalCost => cartItems.fold(0, (summ, item) => summ + item.total);
+  int get itemsCount => cartItems.fold(0, (summ, item) => summ + item.quantity);
 
   @override
   void onInit() {
@@ -31,7 +30,7 @@ class CartController extends GetxController {
     _authSub = _auth.authStateChanges.listen(_onAuthChanged);
   }
 
-  // ================== Session ==================
+  
   void _onAuthChanged(User? user) {
     _cartSub?.cancel();
     _cartSub = null;
@@ -67,9 +66,8 @@ class CartController extends GetxController {
 
   String? get _uid => _auth.currentUser?.uid;
 
-  // ================== Actions ==================
 
-  /// إضافة منتج، أو زيادة كميته لو موجود بنفس المقاس
+
   Future<bool> addToCart({
     required ProductModel product,
     int quantity = 1,
@@ -77,7 +75,7 @@ class CartController extends GetxController {
   }) async {
     final uid = _uid;
     if (uid == null) {
-      Get.snackbar('Cart', 'سجّل دخولك أولاً');
+      Get.snackbar(AppString.cart, AppString.signInFirst);
       return false;
     }
 
@@ -97,7 +95,7 @@ class CartController extends GetxController {
       return true;
     } catch (e) {
       debugPrint('addToCart error: $e');
-      Get.snackbar('Cart', 'تعذر إضافة المنتج للسلة');
+      Get.snackbar(AppString.cart, AppString.couldNotAddToCart);
       return false;
     }
   }
@@ -127,7 +125,7 @@ class CartController extends GetxController {
     }
   }
 
-  /// إفراغ السلة بعد إتمام الطلب (Batch واحد بدل حذف عنصر عنصر)
+  
   Future<void> clearCart() async {
     final uid = _uid;
     if (uid == null || cartItems.isEmpty) return;

@@ -23,6 +23,8 @@ class AppString {
   static const String addAllToCart = 'ADD ALL TO CART';
   static const String removedSuccess = 'removed from favorites';
   static const String addedToFavorite = 'added to favorites';
+  static const String updateFavoriteError = 'Failed to update favorites';
+  static const String signInFirst = 'Please sign in first';
 
 
   // handle error states
@@ -127,6 +129,7 @@ class AppString {
   // cart
   static const String myCart = 'My Cart';
   static const String goToCheckout = 'GO TO CHECKOUT';
+  static const String couldNotAddToCart = 'Could not add product to cart';
 
   // add all to cart bottom sheet
   static const String checkout = 'Checkout';
@@ -147,7 +150,7 @@ class AppString {
   static const String expiryDate = 'Expiry date';
   static const String cvc = 'CVC';
   static const String useThisCard = 'USE THIS CARD';
-
+ 
   // order placed success
   static const String congratsPlacingOrder =
       'Congrats! Your Order has been placed';
@@ -187,7 +190,11 @@ static String loginSuccessBody(String? name) =>
 static const String paymentSuccessTitle = 'Payment Successful 🎉';
 static const String paymentSuccessBody =
     'Your order has been confirmed. Thank you for shopping with us!';
+static const String rootDetectionNotificationTitle =
+    'Security Alert';
 
+static const String rootDetectionNotificationMessage =
+    'Payment blocked! Your device does not meet our security requirements. Please use a non-rooted device to continue.';
 
 // validator messages error
 // Email Validation

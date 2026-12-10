@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:geeta/view/products/products_controllers/price_controller.dart';
 import 'package:get/get.dart';
 import 'package:geeta/core/constants/app_colors.dart';
 import 'package:geeta/core/constants/app_images.dart';
@@ -101,7 +102,16 @@ class ProductGridCard extends StatelessWidget {
                 maxLignes: 1,
                 textOverflow: TextOverflow.ellipsis,
               ),
-              FormattedPrice(price: product.price),
+              GetBuilder<PriceController>(
+                builder: (controller) {
+                  final currentPrice = controller.priceFor(
+      product.id,
+      fallback: product.price,
+    );
+
+                  return FormattedPrice(price: currentPrice);
+                }
+              ),
             ],
           ),
         ],

@@ -35,8 +35,8 @@ class MyCartScreen extends GetView<CartController> {
         centerTitle: true,
       ),
       body: GetBuilder<CartController>(
-        builder: (c) {
-          if (c.isLoading) {
+        builder: (controller) {
+          if (controller.isLoading) {
             return Center(
               child: SpinKitThreeBounce(
                 color: AppColors.primary,
@@ -45,7 +45,7 @@ class MyCartScreen extends GetView<CartController> {
             );
           }
 
-          if (c.cartItems.isEmpty) return const _EmptyCart();
+          if (controller.cartItems.isEmpty) return  Center(child: CustomText(text: AppString.noData, color: AppColors.greyText));
 
           return Stack(
             children: [
@@ -56,11 +56,11 @@ class MyCartScreen extends GetView<CartController> {
                   end: AppPaddingWidth.p20,
                   bottom: AppPaddingHeight.p110,
                 ),
-                itemCount: c.cartItems.length,
-                separatorBuilder: (_, __) => SizedBox(height: AppHeight.h15),
+                itemCount: controller.cartItems.length,
+                separatorBuilder: (_, _) => SizedBox(height: AppHeight.h15),
                 itemBuilder: (_, index) => CartItemTile(
-                  item: c.cartItems[index],
-                  controller: c,
+                  item: controller.cartItems[index],
+                  controller: controller,
                 ),
               ),
               PositionedDirectional(
@@ -98,7 +98,7 @@ class MyCartScreen extends GetView<CartController> {
                           borderRadius: BorderRadius.circular(AppRadius.r6),
                         ),
                         child: CustomText(
-                          text: '\$${c.totalCost.toStringAsFixed(2)}',
+                          text: '\$${controller.totalCost.toStringAsFixed(2)}',
                           color: AppColors.white,
                           fontSize: AppFontSize.s12,
                         ),
@@ -110,32 +110,6 @@ class MyCartScreen extends GetView<CartController> {
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-class _EmptyCart extends StatelessWidget {
-  const _EmptyCart();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.shopping_bag_outlined,
-            size: 80,
-            color: AppColors.greyText.withAlpha(120),
-          ),
-          SizedBox(height: AppHeight.h15),
-          CustomText(
-            text: AppString.noData,
-            color: AppColors.greyText,
-            fontSize: AppFontSize.s16,
-          ),
-        ],
       ),
     );
   }

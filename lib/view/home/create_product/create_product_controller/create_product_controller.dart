@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:geeta/core/constants/firestore_collections.dart';
@@ -11,7 +10,7 @@ import 'package:geeta/view/home/home_section/home_controllers/home_controller.da
 class CreateProductController extends GetxController {
   final FirestoreService _firestore = Get.find();
 
-  // الـ controllers بتنملك وبتنتخلص هون
+  
   final titleCtrl = TextEditingController();
   final priceCtrl = TextEditingController();
   final descCtrl = TextEditingController();
@@ -20,7 +19,7 @@ class CreateProductController extends GetxController {
 
   bool isSaving = false;
 
-  /// بترجع رسالة الخطأ لو في مشكلة بالمدخلات، أو null لو كله تمام
+
   String? _validate() {
     if (titleCtrl.text.trim().isEmpty ||
         descCtrl.text.trim().isEmpty ||

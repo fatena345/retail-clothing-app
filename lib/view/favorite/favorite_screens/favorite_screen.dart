@@ -34,8 +34,8 @@ class FavoriteScreen extends GetView<FavoriteController> {
         centerTitle: true,
       ),
       body: GetBuilder<FavoriteController>(
-        builder: (c) {
-          if (c.isLoading) {
+        builder: (controller) {
+          if (controller.isLoading) {
             return Center(
               child: SpinKitThreeBounce(
                 color: AppColors.primary,
@@ -44,7 +44,7 @@ class FavoriteScreen extends GetView<FavoriteController> {
             );
           }
 
-          if (c.favoriteList.isEmpty) {
+          if (controller.favoriteList.isEmpty) {
             return Center(
               child: CustomText(
                 text: AppString.noData,
@@ -62,10 +62,10 @@ class FavoriteScreen extends GetView<FavoriteController> {
                   end: AppPaddingWidth.p20,
                   bottom: AppPaddingHeight.p100,
                 ),
-                itemCount: c.favoriteList.length,
-                separatorBuilder: (_, __) => SizedBox(height: AppHeight.h15),
+                itemCount: controller.favoriteList.length,
+                separatorBuilder: (_, _) => SizedBox(height: AppHeight.h15),
                 itemBuilder: (_, index) =>
-                    FavoriteItem(product: c.favoriteList[index]),
+                    FavoriteItem(product: controller.favoriteList[index]),
               ),
               PositionedDirectional(
                 bottom: AppPaddingHeight.p25,

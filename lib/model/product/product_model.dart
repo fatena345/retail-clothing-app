@@ -11,7 +11,7 @@ class ProductModel {
     this.createdAt,
   });
 
-  final String id; // فاضي عند الإنشاء، Firestore بيولّده
+  final String id; 
   final String name;
   final double price;
   final String description;

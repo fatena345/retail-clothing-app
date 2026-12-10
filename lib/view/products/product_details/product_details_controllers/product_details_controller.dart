@@ -9,7 +9,7 @@ class ProductDetailsController extends GetxController {
   final CartController _cart = Get.find();
   final FavoriteController _favorites = Get.find();
 
-  /// بتنقرأ مرة وحدة عند إنشاء الـ Controller
+
   late final ProductModel product;
 
   static const int _minQuantity = 1;
@@ -26,7 +26,7 @@ class ProductDetailsController extends GetxController {
     product = Get.arguments as ProductModel;
   }
 
-  // ---------------- Quantity ----------------
+  
   void increase() {
     if (quantity >= _maxQuantity) return;
     quantity++;
@@ -39,21 +39,21 @@ class ProductDetailsController extends GetxController {
     update(['quantity']);
   }
 
-  // ---------------- Size ----------------
+  
   void changeSelectedSize(String size) {
     if (selectedSize == size) return;
     selectedSize = size;
     update(['size']);
   }
 
-  // ---------------- Favorite ----------------
+  
   bool get isFavorite => _favorites.isFavorite(product.id);
 
   void toggleFavorite() {
     _favorites.toggleFavorite(product);
   }
 
-  // ---------------- Cart ----------------
+  
   Future<void> addToCart() async {
   final ok = await _cart.addToCart(
     product: product,

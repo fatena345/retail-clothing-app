@@ -17,89 +17,92 @@ class CreateProductScreen extends GetView<CreateProductController> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CreateProductController>(
-      builder: (c) => Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: AppBar(
-          backgroundColor: AppColors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            onPressed: Get.back,
-            icon: const Icon(Icons.arrow_back, color: AppColors.blackText),
-          ),
-          title: CustomText(
-            text: AppString.addNewProduct,
-            fontSize: AppFontSize.s18,
-            fontWeight: AppFontWeight.bold,
-          ),
-          centerTitle: true,
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        backgroundColor: AppColors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          onPressed: Get.back,
+          icon: const Icon(Icons.arrow_back, color: AppColors.blackText),
         ),
-        body: ModalProgressHUD(
-          inAsyncCall: c.isSaving,
-          progressIndicator: SpinKitThreeBounce(
-            color: AppColors.primary,
-            size: DefaultValues.indicatorSize,
-          ),
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(
-              horizontal: AppPaddingWidth.p25,
-              vertical: AppPaddingHeight.p20,
+        title: CustomText(
+          text: AppString.addNewProduct,
+          fontSize: AppFontSize.s18,
+          fontWeight: AppFontWeight.bold,
+        ),
+        centerTitle: true,
+      ),
+      
+      body: GetBuilder<CreateProductController>(
+        builder: (controller) {
+          return ModalProgressHUD(
+            inAsyncCall: controller.isSaving,
+            progressIndicator: SpinKitThreeBounce(
+              color: AppColors.primary,
+              size: DefaultValues.indicatorSize,
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomInputField(
-                  controller: c.titleCtrl,
-                  hintText: AppString.hints['title']!,
-                  title: AppString.productTitle,
-                  req: true,
-                ),
-                SizedBox(height: AppHeight.h15),
-                CustomInputField(
-                  controller: c.priceCtrl,
-                  hintText: AppString.hints['price']!,
-                  title: AppString.priceInDollar,
-                  textInputType: TextInputType.number,
-                  req: true,
-                ),
-                SizedBox(height: AppHeight.h15),
-                CustomInputField(
-                  controller: c.descCtrl,
-                  hintText: AppString.hints['description']!,
-                  title: AppString.description,
-                  req: true,
-                ),
-                SizedBox(height: AppHeight.h15),
-                CustomInputField(
-                  controller: c.catIdCtrl,
-                  hintText: AppString.hints['categoryId']!,
-                  title: AppString.categoryId,
-                  textInputType: TextInputType.number,
-                  req: true,
-                ),
-                SizedBox(height: AppHeight.h15),
-                CustomInputField(
-                  controller: c.imgCtrl,
-                  hintText: AppString.hints['imageUrl']!,
-                  title: AppString.imageUrl,
-                  req: true,
-                ),
-                SizedBox(height: AppHeight.h35),
-                CustomElevatedButton(
-                  width: double.infinity,
-                  color: AppColors.primary,
-                  onPressed: c.submit,
-                  child: CustomText(
-                    text: AppString.createProduct,
-                    color: AppColors.white,
-                    fontSize: AppFontSize.s14,
-                    fontWeight: AppFontWeight.bold,
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppPaddingWidth.p25,
+                vertical: AppPaddingHeight.p20,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomInputField(
+                    controller: controller.titleCtrl,
+                    hintText: AppString.hints['title']!,
+                    title: AppString.productTitle,
+                    req: true,
                   ),
-                ),
-              ],
+                  SizedBox(height: AppHeight.h15),
+                  CustomInputField(
+                    controller: controller.priceCtrl,
+                    hintText: AppString.hints['price']!,
+                    title: AppString.priceInDollar,
+                    textInputType: TextInputType.number,
+                    req: true,
+                  ),
+                  SizedBox(height: AppHeight.h15),
+                  CustomInputField(
+                    controller: controller.descCtrl,
+                    hintText: AppString.hints['description']!,
+                    title: AppString.description,
+                    req: true,
+                  ),
+                  SizedBox(height: AppHeight.h15),
+                  CustomInputField(
+                    controller: controller.catIdCtrl,
+                    hintText: AppString.hints['categoryId']!,
+                    title: AppString.categoryId,
+                    textInputType: TextInputType.number,
+                    req: true,
+                  ),
+                  SizedBox(height: AppHeight.h15),
+                  CustomInputField(
+                    controller: controller.imgCtrl,
+                    hintText: AppString.hints['imageUrl']!,
+                    title: AppString.imageUrl,
+                    req: true,
+                  ),
+                  SizedBox(height: AppHeight.h35),
+                  CustomElevatedButton(
+                    width: double.infinity,
+                    color: AppColors.primary,
+                    onPressed: controller.submit,
+                    child: CustomText(
+                      text: AppString.createProduct,
+                      color: AppColors.white,
+                      fontSize: AppFontSize.s14,
+                      fontWeight: AppFontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ),
+          );
+        }
       ),
     );
   }

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:geeta/core/services/firebase/notifications_service.dart';
+import 'package:geeta/view/payment/payment_controllers/payment_controller.dart';
 import 'package:get/get.dart';
 import 'package:geeta/core/constants/app_colors.dart';
 import 'package:geeta/core/constants/app_fonts.dart';
 import 'package:geeta/core/constants/app_string.dart';
 import 'package:geeta/core/constants/app_values.dart';
-import 'package:geeta/core/routes/app_routes.dart';
 import 'package:geeta/widgets/custom_elevated_button.dart';
 import 'package:geeta/widgets/custom_text.dart';
 import 'package:geeta/widgets/form/custom_input_field.dart';
@@ -136,22 +135,21 @@ class PaymentScreen extends StatelessWidget {
               ],
             ),
             SizedBox(height: AppHeight.h40),
-            CustomElevatedButton(
-              width: double.infinity,
-              color: AppColors.primary,
-              onPressed: () async {
-  await Get.find<NotificationsService>().showLocal(
-    title: AppString.paymentSuccessTitle,
-    body: AppString.paymentSuccessBody,
-    data: {'type': 'order'},
-  );
-  Get.toNamed(AppRoutes.success);
-},
-              child: CustomText(
-                text: AppString.useThisCard,
-                color: AppColors.white,
-                fontWeight: AppFontWeight.bold,
-              ),
+            GetBuilder<PaymentController>(
+              builder: (controller) {
+                return CustomElevatedButton(
+                  width: double.infinity,
+                  color: AppColors.primary,
+                  onPressed: () async {
+                    controller.isProcessing ? null : await controller.pay();  
+                  },
+                  child: CustomText(
+                    text: AppString.useThisCard,
+                    color: AppColors.white,
+                    fontWeight: AppFontWeight.bold,
+                  ),
+                );
+              }
             ),
           ],
         ),

@@ -50,6 +50,7 @@ dependencies:
   firebase_storage: ^14.0.1
   sqflite: ^2.4.6
   image_picker: ^1.2.4
+  web_socket_channel: ^3.0.3
 
 
 flutter_launcher_icons: 

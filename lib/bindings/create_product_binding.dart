@@ -4,6 +4,6 @@ import 'package:get/get.dart';
 class CreateProductBinding extends Bindings {
   @override
   void dependencies() {
-    Get.put(CreateProductController());
+    Get.lazyPut(()=>CreateProductController());
   }
 }

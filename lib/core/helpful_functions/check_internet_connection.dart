@@ -7,3 +7,4 @@ Future<bool> checkInternetConnection() async {
         (result) => result != ConnectivityResult.none,
   );
 }
+

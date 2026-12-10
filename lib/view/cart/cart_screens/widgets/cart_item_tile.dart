@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:geeta/core/constants/app_colors.dart';
 import 'package:geeta/core/constants/app_fonts.dart';
@@ -6,7 +5,7 @@ import 'package:geeta/core/constants/app_images.dart';
 import 'package:geeta/core/constants/app_string.dart';
 import 'package:geeta/core/constants/app_values.dart';
 import 'package:geeta/view/cart/cart_controller/cart_controller.dart';
-import 'package:geeta/model/cart/cart_item_model.dart';
+import 'package:geeta/view/cart/cart_models/cart_item_model.dart';
 import 'package:geeta/view/cart/cart_screens/widgets/quantity_box.dart';
 import 'package:geeta/widgets/custom_text.dart';
 
@@ -37,7 +36,7 @@ class CartItemTile extends StatelessWidget {
               child: Image.network(
                 product.imageUrl,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Image.asset(AppImages.image),
+                errorBuilder: (_, _, _) => Image.asset(AppImages.image),
               ),
             ),
           ),
@@ -60,9 +59,9 @@ class CartItemTile extends StatelessWidget {
                     ),
                     GestureDetector(
                       onTap: () => controller.removeFromCart(item),
-                      child: const Icon(
+                      child:  Icon(
                         Icons.close,
-                        size: 18,
+                        size: AppRadius.r18,
                         color: AppColors.greyText,
                       ),
                     ),

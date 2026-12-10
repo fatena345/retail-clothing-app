@@ -84,7 +84,7 @@ class CheckoutBottomSheet extends StatelessWidget {
             color: AppColors.primary,
             onPressed: () {
               Get.back();
-              Get.toNamed(AppRoutes.success);
+              Get.toNamed(AppRoutes.payment);
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,

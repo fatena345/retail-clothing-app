@@ -17,17 +17,16 @@ class FavoriteController extends GetxController {
   StreamSubscription<List<Map<String, dynamic>>>? _favSub;
 
   List<ProductModel> favoriteList = [];
-  final Set<String> _ids = {}; // للتحقق السريع O(1)
+  final Set<String> _ids = {};
   bool isLoading = false;
 
   @override
   void onInit() {
     super.onInit();
-    // بيطلق قيمة فورية بالحالة الحالية، فبيغطي حالة "التطبيق فتح والمستخدم مسجل"
     _authSub = _auth.authStateChanges.listen(_onAuthChanged);
   }
 
-  // ================== Session ==================
+
   void _onAuthChanged(User? user) {
     _favSub?.cancel();
     _favSub = null;
@@ -61,6 +60,22 @@ class FavoriteController extends GetxController {
     );
   }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   void _setFavorites(List<ProductModel> list) {
     favoriteList = list;
     _ids
@@ -68,14 +83,14 @@ class FavoriteController extends GetxController {
       ..addAll(list.map((p) => p.id));
   }
 
-  // ================== Queries ==================
+
   bool isFavorite(String productId) => _ids.contains(productId);
 
-  // ================== Actions ==================
+
   Future<void> toggleFavorite(ProductModel product) async {
     final uid = _auth.currentUser?.uid;
     if (uid == null) {
-      Get.snackbar('Favorite', 'سجّل دخولك أولاً');
+      Get.snackbar(AppString.favorite, AppString.signInFirst);
       return;
     }
 
@@ -104,7 +119,7 @@ class FavoriteController extends GetxController {
       );
     } catch (e) {
       debugPrint('toggleFavorite error: $e');
-      Get.snackbar('Favorite', 'تعذر تحديث المفضلة');
+      Get.snackbar(AppString.favorite, AppString.updateFavoriteError);
     }
   }
 
