@@ -20,7 +20,10 @@ class HeaderSection extends StatelessWidget{
         Row(
           spacing: AppWidth.w10,
           children: [
-            AppIcons.notifications,
+            GestureDetector(
+              onTap: () => Get.toNamed(AppRoutes.notifications),
+              child: AppIcons.notifications,
+            ),
             GestureDetector(
               onTap: () => Get.toNamed(AppRoutes.myCart),
               child: AppIcons.cart,

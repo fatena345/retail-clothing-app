@@ -14,20 +14,16 @@ class SqfliteService extends GetxService {
 
     _database = await openDatabase(
       dbPath,
-      version: 1,
-   
-onCreate: (db, version) async {
-  await db.execute('''
-    CREATE TABLE register_drafts (
-      id INTEGER PRIMARY KEY,
-      email TEXT,
-      name TEXT,
-      commercialName TEXT,
-      commercialAccount TEXT,
-      storeLicensePath TEXT
-    )
-  ''');
-},
+      version: 2,
+      onCreate: (db, version) async {
+        await _createRegisterDraftsTable(db);
+        await _createNotificationsTable(db);
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await _createNotificationsTable(db);
+        }
+      },
     );
 
     return _database!;
@@ -44,7 +40,7 @@ onCreate: (db, version) async {
   Future<List<Map<String, Object?>>> getData({
     required String tableName,
     String? where,
-    List<Object?>? whereArgs,
+    List<Object?>? whereArgs,  String? orderBy,
   }) async {
     final db = await init();
 
@@ -52,6 +48,7 @@ onCreate: (db, version) async {
       tableName,
       where: where,
       whereArgs: whereArgs,
+      orderBy: orderBy,
     );
   }
 
@@ -84,4 +81,33 @@ onCreate: (db, version) async {
       whereArgs: whereArgs,
     );
   }
+
+
+   Future<void> _createRegisterDraftsTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE register_drafts (
+        id INTEGER PRIMARY KEY,
+        email TEXT,
+        name TEXT,
+        commercialName TEXT,
+        commercialAccount TEXT,
+        storeLicensePath TEXT
+      )
+    ''');
+  }
+
+  Future<void> _createNotificationsTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE notifications (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL,
+        body TEXT NOT NULL,
+        type TEXT NOT NULL,
+        payload TEXT,
+        createdAt TEXT NOT NULL,
+        isRead INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
+  }
+
 }

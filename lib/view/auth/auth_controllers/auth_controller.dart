@@ -60,7 +60,7 @@ class AuthController extends GetxController {
     );
   }
 
-  /// access token : تخزين محلي, fcm token : تخزين محلي + firestore  + جلب التوكن 
+  
   Future<String?> syncTokens() async {
     await refreshAccessToken();
     final fcm = await _notifications.getToken();
@@ -68,7 +68,7 @@ class AuthController extends GetxController {
     return fcm;
   }
 
-  /// استماع للتجديد التلقائي للتوكنات
+
   void startTokenListeners() {
     stopTokenListeners();
 
@@ -92,7 +92,6 @@ class AuthController extends GetxController {
     _idTokenSub = null;
   }
 
-  // ================== Logout ==================
 
   Future<void> logout() async {
     await stopTokenListeners();
@@ -100,7 +99,7 @@ class AuthController extends GetxController {
     final uid = _auth.currentUser?.uid;
     if (uid != null) {
       try {
-        // نحذف التوكن من فايرستور حتى ما توصل إشعارات لمستخدم خارج
+        
         await _firestore.updateDocument(
           collectionPath: FirestoreCollections.users,
           documentId: uid,

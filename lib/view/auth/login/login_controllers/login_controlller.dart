@@ -78,6 +78,7 @@ await _notifications.showLocal(
   data: {'type': 'account'},
   channel: AppNotificationChannel.account,
 );
+ 
 
       status = StatusClass.success;
       update();

@@ -15,8 +15,8 @@ class InitialBindings extends Bindings {
   Get.put(AuthController(), permanent: true);
   Get.put(WebsocketService(), permanent: true);
   Get.lazyPut(() => PriceController(), fenix: true);
-  Get.lazyPut(  ()=> SqfliteService());
-  Get.lazyPut(  ()=> RootDetectionService());
-  
+
+  Get.lazyPut(() => RootDetectionService());
+
   }
 }

@@ -181,7 +181,9 @@ class AppString {
   //notifications
   
 static const String loginSuccessTitle = 'Login Successful';
-
+static const String couldNotLoadNotifications = 'Could not load notifications';
+static const String noNotifications = 'No Notifications Yet';
+static const String noNotificationsSubTitle = 'We will notify you when something happens.';
 static String loginSuccessBody(String? name) =>
     name == null || name.isEmpty
         ? 'Welcome back! You have successfully logged in.'

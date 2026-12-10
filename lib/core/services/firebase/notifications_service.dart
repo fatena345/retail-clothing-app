@@ -5,6 +5,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:geeta/core/constants/enum.dart';
 import 'package:geeta/core/routes/app_routes.dart';
+import 'package:geeta/core/services/sqflite/sqflite_service.dart';
+import 'package:geeta/model/notification/notification_model.dart';
+import 'package:geeta/view/notification/notification_controllers/notifications_controller.dart';
 import 'package:get/get.dart';
 
 @pragma("vm:entry-point")
@@ -13,6 +16,68 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 class NotificationsService extends GetxService {
+  final SqfliteService _sqflite = Get.find();
+
+  Future<void> saveNotification({
+    required String title,
+    required String body,
+    required Map<String, dynamic> data,
+  }) async {
+    final notification = NotificationModel(
+      title: title,
+      body: body,
+      type: data['type']?.toString() ?? 'general',
+      payload: data,
+      createdAt: DateTime.now(),
+    );
+await _sqflite.insertData(
+      tableName: 'notifications',
+      values: notification.toMap(),
+    );
+    if (Get.isRegistered<NotificationsController>()) {
+  await Get.find<NotificationsController>().loadNotifications();
+}
+  }
+
+  Future<List<NotificationModel>> getNotifications() async {
+    final result = await _sqflite.getData(
+      tableName: 'notifications',
+      orderBy: 'createdAt DESC',
+    );
+
+    return result
+        .map((item) => NotificationModel.fromMap(
+              Map<String, dynamic>.from(item),
+            ))
+        .toList();
+  }
+
+  Future<void> markAsRead(int id) async {
+    await _sqflite.updateData(
+      tableName: 'notifications',
+      values: {'isRead': 1},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  Future<void> deleteNotification(int id) async {
+    await _sqflite.deleteData(
+      tableName: 'notifications',
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  Future<void> clearNotifications() async {
+    await _sqflite.deleteData(
+      tableName: 'notifications',
+      where: '1 = 1',
+      whereArgs: [],
+    );
+  }
+
+
   NotificationsService();
 
   final FirebaseMessaging _messaging = FirebaseMessaging.instance;
@@ -117,6 +182,11 @@ Future<void> showLocal({
     AppNotificationChannel channel = AppNotificationChannel.orders,   // القناة اللي ينتمي لها الاشعار
   }) async {
     try {
+      await saveNotification(
+    title: title,
+    body: body,
+    data: data,
+  );
       final ch = _channelOf(channel);
       await _localNotificationsPlugin.show(
         id: DateTime.now().millisecondsSinceEpoch ~/ 1000,

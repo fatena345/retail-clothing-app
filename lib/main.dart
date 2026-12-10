@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geeta/core/services/firebase/firebase_auth_service.dart';
 import 'package:geeta/core/services/firebase/notifications_service.dart';
+import 'package:geeta/core/services/sqflite/sqflite_service.dart';
 import 'package:geeta/core/services/storage_manager.dart';
 import 'package:geeta/core/services/token_storage.dart';
 import 'package:geeta/firebase_options.dart';
@@ -23,8 +24,16 @@ void main() async{
   final storage = await Get.putAsync(() => StorageManager().init());
   await Get.putAsync(() => TokenStorage(storage).init());
 
-  final notifications = Get.put(NotificationsService());
-  await notifications.initialize();
+  final sqfliteService = SqfliteService();
+await sqfliteService.init();
+
+Get.put<SqfliteService>(
+  sqfliteService,
+  permanent: true,
+);
+
+final notifications = Get.put(NotificationsService());
+await notifications.initialize();
 
   runApp( MyApp());
 }

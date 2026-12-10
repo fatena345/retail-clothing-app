@@ -1,8 +1,10 @@
 import 'package:geeta/bindings/cart_binding.dart';
 import 'package:geeta/bindings/favorite_binding.dart';
+import 'package:geeta/bindings/notification_binding.dart';
 import 'package:geeta/bindings/payment_binding.dart';
 import 'package:geeta/bindings/splash_binding.dart';
 import 'package:geeta/bindings/product_details_binding.dart';
+import 'package:geeta/view/notification/notification_screens/notifications_screen.dart';
 import 'package:geeta/view/profile/profile_controllers/profile_binding.dart';
 import 'package:geeta/view/search/search_controller/search_binding.dart';
 import 'package:get/get.dart';
@@ -99,6 +101,11 @@ class AppPages {
       name: AppRoutes.createProduct,
       page: () => const CreateProductScreen(),
       binding: CreateProductBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.notifications,
+      page: () => const NotificationsScreen(),
+      binding: NotificationsBinding(),
     ),
   ];
 }

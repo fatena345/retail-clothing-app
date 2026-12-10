@@ -14,4 +14,5 @@ class AppRoutes {
   static const String failedPlacing = '/failed_placing';
   static const String profile = '/profile';
   static const String createProduct = '/create_product';
+  static const String notifications = '/notifications';
 }
